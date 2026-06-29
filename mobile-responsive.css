@@ -1,0 +1,439 @@
+/* =============================================================
+   THARAGAI PRODUCTION — BILLING SYSTEM
+   Separate Mobile Responsive Stylesheet
+   Link this AFTER styles.css in your HTML:
+     <link rel="stylesheet" href="mobile-responsive.css">
+   ============================================================= */
+
+/* ══════════════════════════════════════════════════════════════
+   TABLET — ≤ 860px
+   Side-by-side layout, narrower form panel
+   ══════════════════════════════════════════════════════════════ */
+@media (max-width: 860px) {
+  .workspace {
+    grid-template-columns: 300px 1fr;
+  }
+
+  .form-panel {
+    padding: 18px 14px 44px;
+  }
+
+  .item-hdr,
+  .item-row-d {
+    grid-template-columns: 1.8fr 0.8fr 1fr 30px;
+  }
+
+  .phase-row {
+    grid-template-columns: 70px 1fr 1fr 1fr;
+    gap: 6px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   MOBILE — ≤ 700px
+   Single-column stacked layout with tab navigation
+   ══════════════════════════════════════════════════════════════ */
+@media (max-width: 700px) {
+
+  /* ── Body & Root ── */
+  body {
+    font-size: 15px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* ── Header ── */
+  header {
+    padding: 10px 14px;
+    gap: 10px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 300;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  .hd-brand {
+    flex: 1;
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .hd-brand img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 6px;
+  }
+
+  .hd-title {
+    font-size: 0.86rem;
+    white-space: wrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hd-sub {
+    font-size: 0.58rem;
+    display: block;
+    white-space: nowrap;
+  }
+
+  #btn-pdf {
+    flex-shrink: 0;
+    min-height: 42px;
+    padding: 0 14px;
+    font-size: 0.76rem;
+    border-radius: 7px;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ── Tab Bar ── */
+  .tab-bar {
+    display: flex;
+    background: var(--night);
+    border-top: 1px solid #1e2a45;
+    position: sticky;
+    top: 57px;
+    /* just below header */
+    z-index: 200;
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 12px 6px;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  /* ── Workspace (single column) ── */
+  .workspace {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+
+  /* ── Form Panel ── */
+  .form-panel {
+    border-right: none;
+    height: auto;
+    overflow: visible;
+    padding: 18px 16px 56px;
+    width: 100%;
+  }
+
+  /* All 2-col rows collapse to 1 col */
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .gst-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  /* Section labels */
+  .sec-label {
+    font-size: 0.82rem;
+    margin: 18px 0 10px;
+  }
+
+  /* Inputs — ensure 16px to prevent iOS zoom */
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+    padding: 10px 12px;
+  }
+
+  /* ── Service Rows on Mobile ── */
+  /* Hide desktop table header & rows */
+  .item-hdr,
+  .item-row-d {
+    display: none !important;
+  }
+
+  /* Show mobile cards */
+  #svc-mobile {
+    display: block;
+  }
+
+  .item-card {
+    background: var(--paper);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+
+  .icard-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .icard-num {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--indigo);
+  }
+
+  .icard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  /* ── Payment Phases on Mobile ── */
+  .phase-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 12px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  .phase-label {
+    grid-column: 1 / -1;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--indigo);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+    margin-bottom: 2px;
+  }
+
+  .phase-row input,
+  .phase-row select {
+    font-size: 15px;
+    padding: 9px 10px;
+  }
+
+  /* ── Preview Panel ── */
+  .preview-panel {
+    width: 100%;
+    padding: 14px 0 80px;
+    background: #dde4ef;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: block;
+    /* block so scroller height drives scroll */
+  }
+
+  /*
+   * .preview-scroller height is set dynamically by JS (updatePreviewScale).
+   * This wrapper collapses the phantom space left by transform: scale().
+   */
+  .preview-scroller {
+    width: 100vw;
+    padding: 0;
+    overflow: hidden;
+    /* no horizontal bar; invoice is scaled to fit */
+    position: relative;
+    /* establish stacking context for the scaled child */
+  }
+
+  /*
+   * #inv stays at 740px so the PDF renders pixel-perfect.
+   * JS applies the exact transform + sets .preview-scroller height.
+   * Do NOT add transform here — JS handles it via inline style.
+   */
+  #inv {
+    width: 740px;
+    min-width: 740px;
+    background: #fff;
+    box-shadow: 0 6px 32px rgba(0, 0, 0, 0.18);
+    transform-origin: top left;
+    /* anchor so scaling goes right & down */
+  }
+
+  /* ── Utility ── */
+  .btn-add {
+    width: 100%;
+    padding: 12px;
+    font-size: 0.84rem;
+    border-radius: 8px;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .btn-rm {
+    min-width: 36px;
+    min-height: 36px;
+    font-size: 1.4rem;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PORTRAIT TABLET — 480px – 700px
+   JS uses a slightly wider margin for this size range.
+   ══════════════════════════════════════════════════════════════ */
+@media (min-width: 480px) and (max-width: 700px) {
+  .gst-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SMALL PHONE — ≤ 420px
+   ══════════════════════════════════════════════════════════════ */
+@media (max-width: 420px) {
+  header {
+    padding: 8px 12px;
+  }
+
+  .hd-title {
+    font-size: 0.82rem;
+  }
+
+  .hd-sub {
+    font-size: 0.54rem;
+  }
+
+  #btn-pdf {
+    padding: 0 10px;
+    font-size: 0.72rem;
+    min-height: 40px;
+  }
+
+  .form-panel {
+    padding: 14px 12px 56px;
+  }
+
+  .gst-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .icard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .phase-row {
+    grid-template-columns: 1fr;
+  }
+
+  .sec-label {
+    font-size: 0.78rem;
+  }
+
+  label {
+    font-size: 0.65rem;
+  }
+
+  .form-info {
+    font-size: 0.72rem;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   VERY SMALL PHONE — ≤ 360px
+   ══════════════════════════════════════════════════════════════ */
+@media (max-width: 360px) {
+  .hd-sub {
+    display: none;
+  }
+
+  .hd-title {
+    font-size: 0.76rem;
+  }
+
+  #btn-pdf {
+    font-size: 0.68rem;
+    padding: 0 8px;
+  }
+
+  header {
+    padding: 8px 10px;
+  }
+
+  .tab-btn {
+    font-size: 0.72rem;
+    padding: 10px 4px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SAFE AREA — iPhone notch / Dynamic Island / home bar
+   ══════════════════════════════════════════════════════════════ */
+@supports (padding: env(safe-area-inset-bottom)) {
+  @media (max-width: 700px) {
+    header {
+      padding-left: max(14px, env(safe-area-inset-left));
+      padding-right: max(14px, env(safe-area-inset-right));
+    }
+
+    .preview-panel {
+      padding-bottom: max(72px, calc(48px + env(safe-area-inset-bottom)));
+    }
+
+    .form-panel {
+      padding-bottom: max(56px, calc(40px + env(safe-area-inset-bottom)));
+    }
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   REDUCED MOTION — accessibility
+   ══════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PRINT — clean invoice output (no UI chrome)
+   ══════════════════════════════════════════════════════════════ */
+@media print {
+
+  header,
+  .tab-bar,
+  .form-panel,
+  .preview-panel>*:not(.preview-scroller) {
+    display: none !important;
+  }
+
+  .workspace {
+    display: block;
+  }
+
+  .preview-panel {
+    padding: 0;
+    background: none;
+    overflow: visible;
+  }
+
+  .preview-scroller {
+    overflow: visible;
+  }
+
+  #inv {
+    width: 100%;
+    min-width: unset;
+    box-shadow: none;
+    transform: none !important;
+    margin: 0;
+  }
+}
