@@ -46,7 +46,11 @@
           oninput="sync()"></div>
       <div class="form-group"><label>Address</label><textarea id="f-caddr" placeholder="Door No, Street, City"
           oninput="sync()"></textarea></div>
-      <div class="form-group"><label>GSTIN</label><input type="text" id="f-cgstin" placeholder="GSTIN" oninput="sync()">
+      <div class="form-group">
+        <label>GSTIN / PAN No</label>
+        <input type="text" id="f-cgstin" placeholder="GSTIN (22AAAAA0000A1Z5) or PAN (AAAAA1234A)" maxlength="15"
+            oninput="this.value=this.value.toUpperCase();sync();validateGstinPan()" autocomplete="off">
+        <span id="f-cgstin-hint" style="font-size:0.75rem;margin-top:4px;display:block;"></span>
       </div>
 
       <div class="sec-label">Invoice Details</div>
@@ -159,7 +163,7 @@ Final deliverables will be shared upon receipt of full payment.</textarea>
 
             <!-- Project ref -->
             <div style="margin-top:12px;font-size:11px;color:var(--muted);">
-              Project Ref: <strong id="p-project" style="color:var(--night);">—</strong>
+              Project Ref: <strong id="p-project" style="color:black;">—</strong>
             </div>
 
             <!-- Services table -->

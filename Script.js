@@ -176,11 +176,17 @@ if (caddr) cdet.push(`
     <span class="value">${caddr}</span>
 </div>`);
 
-if (cgstin) cdet.push(`
+if (cgstin) {
+  // Detect whether it's GSTIN or PAN for the preview label
+  const gstinRx = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/;
+  const panRx   = /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/;
+  const taxLabel = gstinRx.test(cgstin) ? 'GSTIN' : panRx.test(cgstin) ? 'PAN No' : 'GSTIN / PAN No';
+  cdet.push(`
 <div class="inv-billto-detail">
-    <span class="label">GSTIN</span>
+    <span class="label">${taxLabel}</span>
     <span class="value">${cgstin}</span>
 </div>`);
+}
   el('p-cdetail').innerHTML=cdet.join('<br>')||'\u00a0';
   set('p-project',proj||'—');
 
@@ -269,6 +275,38 @@ function v(id){return el(id)?el(id).value.trim():'';}
 function set(id,val){const e=el(id);if(e)e.textContent=val;}
 function e(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;');}
 function fmtDate(d){if(!d)return '';const[y,m,day]=d.split('-');return`${day}/${m}/${y}`;}
+
+/* ── GSTIN / PAN validation ── */
+function validateGstinPan(){
+  const input = el('f-cgstin');
+  const hint  = el('f-cgstin-hint');
+  if(!input || !hint) return;
+  const val = input.value.trim();
+  if(!val){ hint.textContent=''; hint.style.color=''; return; }
+
+  const gstinRx = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/;
+  const panRx   = /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/;
+
+  if(gstinRx.test(val)){
+    hint.textContent = '✓ Valid GSTIN';
+    hint.style.color = '#16a34a'; /* green */
+  } else if(panRx.test(val)){
+    hint.textContent = '✓ Valid PAN No';
+    hint.style.color = '#16a34a';
+  } else if(val.length < 10){
+    hint.textContent = 'Enter GSTIN (15 chars) or PAN No (10 chars)';
+    hint.style.color = '#6b7280'; /* muted */
+  } else if(val.length === 10){
+    hint.textContent = '✗ Invalid PAN format  (e.g. AAAAA1234A)';
+    hint.style.color = '#dc2626'; /* red */
+  } else if(val.length < 15){
+    hint.textContent = 'Enter GSTIN (15 chars) or PAN No (10 chars)';
+    hint.style.color = '#6b7280';
+  } else {
+    hint.textContent = '✗ Invalid GSTIN format  (e.g. 22AAAAA0000A1Z5)';
+    hint.style.color = '#dc2626';
+  }
+}
 
 /* ── Init ── */
 window.onload=()=>{
